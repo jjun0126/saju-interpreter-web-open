@@ -1,29 +1,312 @@
 {
-  "kind": "Selected original source files, copied without changes",
+  "kind": "Selected actual project source; unchanged files and explicitly redacted excerpts are distinguished",
   "files": [
     {
+      "path": "app/assets/css/input.css",
+      "publication": "unchanged",
+      "sha256": "6056d8d8477cf2a80a2e8c26bf9c31904a2c37ca75cde1c19d0fd5ab7231b6ed"
+    },
+    {
+      "path": "app/assets/css/tailwind.css",
+      "publication": "unchanged",
+      "sha256": "050ef65338e3dd520b933322b5dde1b409dc5cbd0691173363587f3a7fb25f86"
+    },
+    {
+      "path": "app/components/home/HomeEntryCardGrid.vue",
+      "publication": "unchanged",
+      "sha256": "3a836ccce220325b45fc615438cac44c584ca816d601cf14ed58e042831b1419"
+    },
+    {
+      "path": "app/components/interpretation/PurchasedReadingDetail.vue",
+      "publication": "unchanged",
+      "sha256": "f33e61c7f9a084db990f37c04ed9f3333ff46436baa37835927f141a7ec17ca3"
+    },
+    {
+      "path": "app/components/interpretation/ReadingProductContext.vue",
+      "publication": "unchanged",
+      "sha256": "247e058c9b96a273970db88c59f951ff1510539f7c7999200f6d3c9c04860779"
+    },
+    {
+      "path": "app/components/interpretation/ReadingResultBody.vue",
+      "publication": "unchanged",
+      "sha256": "183ce38d25815dd3647855ede72a703177900f579b1fda62a926ca967f4e43dd"
+    },
+    {
+      "path": "app/components/interpretation/ReadingSurface.vue",
+      "publication": "unchanged",
+      "sha256": "4b3b0d7f637760190eec7b183409bc6b90f8635f7fd5bceb25a3dd18850766ac"
+    },
+    {
+      "path": "app/components/profile/ProfileBirthInformation.vue",
+      "publication": "unchanged",
+      "sha256": "c2e3393273bdb543c10dc4eb642ff70ee9b6eeed610d09d7c5a5f05a6c51a0aa"
+    },
+    {
+      "path": "app/components/profile/ProfileChartImageButton.vue",
+      "publication": "unchanged",
+      "sha256": "2115a5c101dbb1b746824adf64fe09c96dc012499964830bef77712b64148802"
+    },
+    {
+      "path": "app/components/profile/ProfileCompatibilityHistoryCard.vue",
+      "publication": "unchanged",
+      "sha256": "ed4ca2dafc9d388707ac26aca2824670d4511d9945d3f015735a7a29ac3fe321"
+    },
+    {
+      "path": "app/components/profile/ProfileHiddenCompatibilityCard.vue",
+      "publication": "excerpt",
+      "sha256": "1d683e8f53d820c582cd0d716eceed427ffbb2af5f85daccd4285da4c251c396",
+      "omissions": [
+        "테스트 데이터 정리 버튼과 emit 계약 생략"
+      ]
+    },
+    {
+      "path": "app/components/profile/ProfileHiddenListCard.vue",
+      "publication": "excerpt",
+      "sha256": "c51327fdcd59ac873c86df4e1bc8af71455ed375bc0ce3e9206a5fd25e48d0a2",
+      "omissions": [
+        "테스트 데이터 정리 버튼과 emit 계약 생략"
+      ]
+    },
+    {
+      "path": "app/components/profile/ProfileListCard.vue",
+      "publication": "unchanged",
+      "sha256": "e0b392aa7d215dd5f12f62cb8d06585d49f3f431633ce9fd7791ccec34d1ccbc"
+    },
+    {
+      "path": "app/components/profile/ProfileNameLine.vue",
+      "publication": "unchanged",
+      "sha256": "626e6cf5d3471b6252a32736ec02e0a21b05dfef0ce252ca4059193c03c4086b"
+    },
+    {
+      "path": "app/components/profile/ProfileRepresentativeAction.vue",
+      "publication": "unchanged",
+      "sha256": "60a94b813b7620df1e5fed7a0248f28c0bb6cc68ae1ec96f49cb06a505fef121"
+    },
+    {
+      "path": "app/components/profile/ProfileSortToggle.vue",
+      "publication": "unchanged",
+      "sha256": "e359d04c9d4943b36876b796d922c6a1d4bec2a81e05308391a5aa221065bcb4"
+    },
+    {
+      "path": "app/components/profile/ProfileWorkspace.vue",
+      "publication": "unchanged",
+      "sha256": "48002993cc988ad385d7467cba6f7b4e7ff4288de1df8caad440b0285a058036"
+    },
+    {
+      "path": "app/components/profile/RepresentativeProfileSelector.vue",
+      "publication": "unchanged",
+      "sha256": "57fe991e7c9589fcbe7944f9a4d6132d66c1c1744b865863ddfc67f6662892c0"
+    },
+    {
+      "path": "app/components/saju/ProfileHeader.vue",
+      "publication": "unchanged",
+      "sha256": "4f1decf1949415cda00cc0c38586227fb59229f4e887d628ee02bd45b89c478c"
+    },
+    {
+      "path": "app/components/saju/detail/DotoriBasicInfoCard.vue",
+      "publication": "unchanged",
+      "sha256": "427b0acf7d37e67445c49a448379129014a86a24ad4e88ca596083df9612bd9a"
+    },
+    {
+      "path": "app/components/saju/detail/DotoriCycleSnapshotSelector.vue",
+      "publication": "unchanged",
+      "sha256": "b813b7817101da08f88d0703f9041c04b01dee34d09868087c66d764bb8f0cb4"
+    },
+    {
+      "path": "app/components/saju/detail/DotoriNatalChartCard.vue",
+      "publication": "unchanged",
+      "sha256": "b1571673d91c231c6024a19bc588b44fee9f0c0496c7b98e5596c04384779c1a"
+    },
+    {
+      "path": "app/components/saju/detail/DotoriSajuSnapshotView.vue",
+      "publication": "unchanged",
+      "sha256": "7898e591aca1f2636aec13b430d3eb0a2994ca9519cd6f20917c70cc81fca55b"
+    },
+    {
+      "path": "app/components/saju/detail/DotoriStrengthStrip.vue",
+      "publication": "unchanged",
+      "sha256": "50d846bd8a33479b8b89355285c393f5add21f971dfbf1001973723bfb1b7a44"
+    },
+    {
       "path": "app/components/ui/BaseAccordion.vue",
-      "sha256": "73e9301de3f77327d822721e36b276fd939aaf7ff32698d6b0ab4dc2578a2ea4"
+      "publication": "unchanged",
+      "sha256": "4d0ea8fc90b31e3e1195b955cb496d1a9de029ff00b487b151cfde08716af025"
     },
     {
       "path": "app/components/ui/ConfirmDialog.vue",
-      "sha256": "febdd16b653cf5a052a8bc6d4024d7ed9ee799cdaa3c3970a6feee25ef63328f"
+      "publication": "unchanged",
+      "sha256": "715ca70298b622ab0dc5778c123cf143b2c923c0035d2651ebc0a5ed7c6065a6"
+    },
+    {
+      "path": "app/composables/content/useHomeMenu.ts",
+      "publication": "unchanged",
+      "sha256": "c51db6fb293b39bc6741f1751bccb81bfb0afdd04bbb608249194f4f6628459f"
+    },
+    {
+      "path": "app/composables/content/useSitePresentation.ts",
+      "publication": "unchanged",
+      "sha256": "54e26fe91fb15aac193018a36b9d7cb2a195f25c9d50290ac1d4e40fb280dbb4"
+    },
+    {
+      "path": "app/composables/home/useHomeProductAccess.ts",
+      "publication": "unchanged",
+      "sha256": "1719c801b63d422630f81ae34ea6f0dce0dc0c3a7412d821533dbc2456b57871"
+    },
+    {
+      "path": "app/composables/notifications/useNotificationCenter.ts",
+      "publication": "unchanged",
+      "sha256": "434757c54a95ef07fc6861ac56f4f3214f428cffbce4582d2dfefd7e6a37b34b"
+    },
+    {
+      "path": "app/composables/notifications/useNotificationState.ts",
+      "publication": "unchanged",
+      "sha256": "86eec195c9cbee0f05231471008d74abbb2a36a280a3c7f17484bfc3c213cd04"
+    },
+    {
+      "path": "app/composables/notifications/useNotifications.ts",
+      "publication": "unchanged",
+      "sha256": "77efeafc69eca76b52b21f086cce3ba4d364e7b919fd63b73aa055bf234ac4ae"
+    },
+    {
+      "path": "app/composables/notifications/useRecentNotifications.ts",
+      "publication": "unchanged",
+      "sha256": "99388765163ea7e2a1182b147fb3d991b1aec381876d26f8392ce81ae2f3f91d"
+    },
+    {
+      "path": "app/composables/profile/useIljuSignupDraft.ts",
+      "publication": "unchanged",
+      "sha256": "0ca20bf417bcb7e7828a2e37f10138b414633d170d8c5c8430ca1cd338b11161"
+    },
+    {
+      "path": "app/composables/profile/useLeapMonthValidation.ts",
+      "publication": "unchanged",
+      "sha256": "2c6169d3a67f6c90a2baedd0797e080b0c5f4d8dd1e69c77c327dfffc7c7e5d3"
+    },
+    {
+      "path": "app/composables/profile/usePendingSummaryRecovery.ts",
+      "publication": "unchanged",
+      "sha256": "ac8b7dff0d2e074589a968d9a1d06516d5a422de1dfc2fb05d1a4e34bc17e1c6"
+    },
+    {
+      "path": "app/composables/profile/useProfile.ts",
+      "publication": "excerpt",
+      "sha256": "0d8c19d124c6fe2594e6ac50b788ae711f7cf9453b8ca23cca8c30418fa6d2fc",
+      "omissions": [
+        "테스트 데이터 정리 API 및 반환 항목 생략"
+      ]
+    },
+    {
+      "path": "app/composables/profile/useProfileSummaryLoading.ts",
+      "publication": "unchanged",
+      "sha256": "03e1863419831400f38b9668192ece774be7a382ee06e5629e3b6380bf8b51e8"
+    },
+    {
+      "path": "app/composables/profile/useRepresentativeProfile.ts",
+      "publication": "unchanged",
+      "sha256": "bc3e2aee381c97c049d967e4daa030c14eaf5bafb3e5e58e2cd3b93a9d171685"
+    },
+    {
+      "path": "app/composables/request/useRequestOwner.ts",
+      "publication": "unchanged",
+      "sha256": "151bb1e90cc5a88536132c1244f3f2ea8239cbc8ec4f9668d043159d06d0c3a4"
     },
     {
       "path": "app/composables/useConfirm.ts",
-      "sha256": "4b800471296d57bddc8ba93fb6b0762f483f9831d479ba692062a201fff594ae"
+      "publication": "unchanged",
+      "sha256": "aab2afcdc06af0588186579500b76849e6cd88b7a42269fd3a20e530803cecfc"
     },
     {
-      "path": "app/utils/requestBoundary.ts",
-      "sha256": "4ef372df0da9a0c4db2f710eed763b1015ce6b2dd26729a3ebf4f54138ca73f1"
+      "path": "app/pages/index.vue",
+      "publication": "unchanged",
+      "sha256": "eee9fdba785639ce2fff25b3e242f2852fc601d19ecaa5ee008c361822024510"
     },
     {
-      "path": "app/utils/trailingTask.ts",
-      "sha256": "f05edff529a3a442713eedd018dc290113c59663c7295182e36a7141464649c5"
+      "path": "app/pages/notifications/index.vue",
+      "publication": "unchanged",
+      "sha256": "4cd114702fa09e3173c887c1d9a72d959a23eb14da0d894c9821cae241b915eb"
+    },
+    {
+      "path": "app/pages/profiles/create.vue",
+      "publication": "unchanged",
+      "sha256": "01fa562c2ed461a5b329401ab58893a63aa3ea652503516e87a4d22b702d5a92"
+    },
+    {
+      "path": "app/pages/profiles/index.vue",
+      "publication": "excerpt",
+      "sha256": "9ead88fe344f50694d567cfc2c316a74cf47ad6bab47144c691098bbff51dbf5",
+      "omissions": [
+        "테스트 데이터 정리 이벤트와 연결 생략"
+      ]
+    },
+    {
+      "path": "app/pages/saju/[profileId].vue",
+      "publication": "unchanged",
+      "sha256": "b57db1d295521bb17f22cf5004fc45855f025322584dbc46bf0fe4ab760b6667"
+    },
+    {
+      "path": "app/types/api.ts",
+      "publication": "unchanged",
+      "sha256": "f256bd97fb08d868881984dca11f213d09bc68149771ff1a7c4e38e5bd00f5ca"
+    },
+    {
+      "path": "app/types/chartViewMode.ts",
+      "publication": "unchanged",
+      "sha256": "047eadb627b896ebd2a0bc73719a64f526bd0ac07dc56089918a0334c299b8b9"
+    },
+    {
+      "path": "app/types/displayMode.ts",
+      "publication": "unchanged",
+      "sha256": "420e720fa2c7289ecefb44792bf3fde3e0bb4d26b71b983fbef172028a6ca653"
+    },
+    {
+      "path": "app/types/dotoriChartTab.ts",
+      "publication": "unchanged",
+      "sha256": "c14dffb7e6bc59bbf035635d08ede394c951b3280f79ecb2165e2b95f869bf7c"
+    },
+    {
+      "path": "app/types/interpretation.ts",
+      "publication": "unchanged",
+      "sha256": "aec68990fa8d57a0865d53d6c174b3dcd7c7e314352adf0b4086d30bcdd75299"
+    },
+    {
+      "path": "app/types/notification.ts",
+      "publication": "unchanged",
+      "sha256": "fdb2484e2e07114dcebec662e264dc12768f82df9eb9e772fe98fda50650f108"
+    },
+    {
+      "path": "app/types/profile.ts",
+      "publication": "unchanged",
+      "sha256": "0a4bf9fdb5ad802ed74dbb737c940e4b1e8c8aaa76bc8cacfbc16e5d8ac46128"
     },
     {
       "path": "app/utils/image/saveImageFile.ts",
-      "sha256": "1e46dea7c2284d8f24314f07a5a38bc0b71c7f39e8fbf13301bac408ea072d38"
+      "publication": "unchanged",
+      "sha256": "51dd3499f0192839e471cb6120cec9701e5c072b0ab52621da000558c38db4ad"
+    },
+    {
+      "path": "app/utils/profile/profileCardDisplayHelpers.ts",
+      "publication": "unchanged",
+      "sha256": "78d2090fd464a37094e4813d2dbc420e78ee8dbd6b61a514e5b012defd3d2473"
+    },
+    {
+      "path": "app/utils/profile/profileFormHelpers.ts",
+      "publication": "unchanged",
+      "sha256": "4277d79392df3c0b51f0685a1a0dab733e36dd8e2b20c52fc032d19982e6be45"
+    },
+    {
+      "path": "app/utils/profile/profileListPresentation.ts",
+      "publication": "unchanged",
+      "sha256": "fe978d4019a87b1edf73f10bb3ec6f01a824adb34b018e1e72b45a6a92fda5de"
+    },
+    {
+      "path": "app/utils/requestBoundary.ts",
+      "publication": "unchanged",
+      "sha256": "a30466af8b098ae07f8db9ab7855b4cd6c7020550d5f9631cc5d4f405118b629"
+    },
+    {
+      "path": "app/utils/trailingTask.ts",
+      "publication": "unchanged",
+      "sha256": "40d54bf724cd1036457b582c60ea63e9670f3b411edc6d5f010cb45957b0d3d1"
     }
   ]
 }

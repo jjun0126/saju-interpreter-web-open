@@ -1,0 +1,155 @@
+/* 공통 인풋 스타일 */
+.input-base {
+    @apply w-full border border-gray-300 rounded-md px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition;
+}
+
+/* 공통 셀렉트 스타일 */
+.select-base {
+    @apply w-full border border-gray-300 rounded-md px-4 py-3 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 transition;
+}
+
+/* 공통 버튼 스타일. 2026-07-11 모바일 앱형 개편: 알약(rounded-full) 형태의 큼직한 CTA 로 통일. */
+.btn-primary {
+    @apply w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-full transition duration-200 shadow-sm;
+}
+
+/* 보조 버튼 스타일 */
+.btn-secondary {
+    @apply w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 rounded-full transition duration-200;
+}
+
+/*
+ * 작고 강조된 도토리 버튼.
+ *
+ * 명식 목록 안에서만 scoped 로 정의하면 같은 클래스를 쓰는 궁합 등록·서재 화면에서는
+ * 글자만 보인다. 제품 전역에서 쓰는 버튼 역할이므로 공통 스타일에서 소유한다.
+ */
+.brand-pill-button {
+    background: var(--dotori-brand-brown);
+    color: var(--dotori-text-on-brand);
+}
+.brand-pill-button:hover {
+    background: var(--dotori-brand-brown-deep);
+}
+.brand-pill-button:focus-visible {
+    outline: 2px solid var(--dotori-brand-brown);
+    outline-offset: 2px;
+}
+
+.brand-outline-pill-button {
+    background: var(--dotori-surface-white);
+    border: 1px solid var(--dotori-brand-brown);
+    color: var(--dotori-brand-brown);
+}
+.brand-outline-pill-button:hover {
+    background: var(--dotori-surface-warm-tint);
+    color: var(--dotori-brand-brown-deep);
+}
+
+.outline-pill-button {
+    background: var(--dotori-surface-white);
+    border: 1px solid var(--dotori-line-tan-strong);
+    color: var(--dotori-text-secondary);
+}
+.outline-pill-button:hover {
+    background: var(--dotori-surface-warm-tint);
+    color: var(--dotori-text-primary);
+}
+
+/* 위험 버튼 스타일 */
+.btn-danger {
+    @apply bg-danger-500 hover:bg-danger-600 text-white font-semibold py-2 px-4 rounded-md transition duration-200;
+}
+
+/* 카드 베이스 스타일. 2026-07-11 모바일 앱형 개편: 크림 배경 위에 뜨는 둥근(rounded-3xl) 흰 카드.
+   무거운 그림자(shadow-xl) 대신 옅은 그림자 + 따뜻한 테두리로 밝고 가벼운 톤을 낸다.
+   2026-08-02: 여백을 px-6 py-7 -> px-4 py-5 로 줄였다.
+   2026-08-23 컴팩트 개편: px-4 py-5 -> px-3.5 py-4. 레이아웃 여백(px-2.5)과 합쳐
+   콘텐츠 폭이 430px 프레임의 89%(382px)가 되게 맞춘 값이다(운영자 확정 밀도).
+   레이아웃 <main> 여백과 짝으로 움직인다 - 한쪽만 바꾸면 안 된다. */
+.card-base {
+    --card-padding-x: .875rem;
+    --card-padding-y: 1rem;
+    @apply bg-white shadow-sm rounded-3xl border border-[#f0e6d4];
+    padding: var(--card-padding-y) var(--card-padding-x);
+}
+.card-base.card-p-0 {
+    --card-padding-x: 0;
+    --card-padding-y: 0;
+}
+.card-base.card-px-0 { --card-padding-x: 0; }
+.card-base.card-px-4 { --card-padding-x: 1rem; }
+.card-base.card-px-5 { --card-padding-x: 1.25rem; }
+.card-base.card-px-6 { --card-padding-x: 1.5rem; }
+.card-base.card-py-0 { --card-padding-y: 0; }
+.card-base.card-py-4 { --card-padding-y: 1rem; }
+.card-base.card-py-5 { --card-padding-y: 1.25rem; }
+.card-base.card-py-6 { --card-padding-y: 1.5rem; }
+.card-base.card-py-8 { --card-padding-y: 2rem; }
+.card-base.card-py-12 { --card-padding-y: 3rem; }
+
+/* 레이아웃 본문 영역의 좌우 여백(2026-08-24, 상수화).
+   layouts/default.vue 의 <main> 이 이 클래스를 쓴다.
+   값은 tailwind.css 의 --dotori-page-gutter 한 곳에서 온다 - 왜 그 값인지는 그 주석에 있다.
+   여기서 px-2 같은 유틸리티를 다시 쓰면 안 된다. 그러면 아래 .page-full-bleed 및
+   공지 배너와 값이 또 갈라진다. */
+.page-main {
+    --dotori-page-padding-top: 1rem;
+    padding-top: var(--dotori-page-padding-top);
+    padding-inline: var(--dotori-page-gutter);
+}
+
+/* 본문 gutter만 상쇄하는 반응형 풀블리드.
+   페이지 자체 폭은 부모의 auto 폭을 그대로 쓰므로 앱 프레임 상한이나 화면 폭이 바뀌면
+   함께 늘고 줄어든다. 개별 화면에서 -4px/-16px 같은 값을 복제하지 않는다. */
+.page-inline-bleed {
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin-inline: calc(var(--dotori-page-gutter) * -1);
+}
+
+/* 레이아웃 본문 여백 상쇄(풀블리드).
+   layouts/default.vue 의 <main> 이 주는 여백(위 .page-main + pb-4)을 정확히 되돌려,
+   페이지가 앱 헤더 바로 아래부터 화면 좌우 끝까지 꽉 채우게 한다.
+   채팅 · 통변 상세 · 공개 집 페이지가 쓴다.
+
+   2026-08-02: 세 페이지가 각자 -mt-6 -mx-4 -mb-6 을 하드코딩하고 있었다.
+   레이아웃 여백을 px-4 py-6 -> px-3 py-4 로 줄이는 순간 세 페이지가 전부 어긋났다
+   (실제로 이 세션에서 그렇게 깨뜨렸다). 값을 여기 한 곳에 두면 다음에는 함께 움직인다.
+
+   2026-08-24: 좌우는 숫자(-mx-2)를 지우고 --dotori-page-gutter 를 부호만 뒤집어 쓴다.
+   "레이아웃 <main> 을 바꾸면 여기도 반드시 같이 바꾼다" 는 규칙을 사람이 지키게 두지 않고
+   같은 상수를 참조하게 만들어, 손으로 맞추다 어긋나는 경로 자체를 없앤다.
+   위쪽은 --dotori-page-padding-top을 함께 쓰고, 아래쪽 -mb-4는 main의 pb-4와 짝이다. */
+.page-full-bleed {
+    @apply -mb-4;
+    margin-top: calc(var(--dotori-page-padding-top) * -1);
+    margin-inline: calc(var(--dotori-page-gutter) * -1);
+}
+
+/* 결과 화면의 고정 공유 버튼은 스크롤 위치에 따라 아코디언 우측 화살표 위를 지날 수 있다.
+   공유 버튼이 실제로 있는 화면에서만 모든 통변 아코디언의 우측 조작부를 왼쪽으로 물려
+   펼침/접힘 뒤에도 화살표가 버튼 아래 숨지 않게 한다. 공개 결과처럼 플로팅 버튼이 없는
+   화면에는 이 여백을 만들지 않는다. */
+body:has(.dotori-floating-share-button) .reading-chapter-toggle,
+body:has(.dotori-floating-share-button) .catalog-category-header {
+    padding-right: 3.625rem;
+}
+
+/* 정보 칩(pill). 명식 헤더의 생일/역법/시각/성별 같은 메타를 알약 형태로 나열할 때 쓴다. */
+.info-chip {
+    @apply inline-flex items-center rounded-full bg-white/70 border border-amber-200 px-3 py-1 text-sm text-gray-700;
+}
+
+/* 데이트 대화 화면은 카드 아랫변이 화면 맨 아래에 닿아야 한다(2026-09-18).
+   카드 아래에 레이아웃 본문(.page-main)의 pb-4 와 데이트 진입 페이지(.date-entry-page)의
+   아래 여백 48px 이 겹쳐 빈 배경이 남았다. 두 여백은 목록, 가입 안내 같은 다른 화면에는
+   필요하므로 대화 카드(.dating-chat-screen)를 품고 있을 때만 0 으로 만든다.
+   여백을 가진 요소가 레이아웃과 페이지 파일에 있어 컴포넌트의 scoped 스타일로는 닿지 않으므로
+   전역 스타일인 여기에 둔다. :has() 미지원 브라우저에서는 규칙이 무시되어 예전 모습 그대로다.
+   요소 선택자(main)를 붙인 이유: .date-entry-page 의 scoped 규칙과 우선순위가 같으면 나중에
+   로드되는 scoped 쪽이 이긴다. !important 대신 우선순위를 한 단계 올려 확실히 적용한다. */
+main.page-main:has(.dating-chat-screen),
+main.date-entry-page:has(.dating-chat-screen) {
+    padding-bottom: 0;
+}

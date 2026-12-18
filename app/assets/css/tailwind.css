@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   도토리 브랜드 디자인 토큰 (dotori-saju 목업 v0.2 공통 팔레트)
+   - 근거: dotori-saju-app-redesign / manseryeok / reading-detail / landing 목업의 :root 토큰.
+   - 만세력 컴포넌트(ManseryeokView)가 스코프로 갖고 있던 --dotori-* 변수를
+     전 페이지(상세/통변 상세/랜딩/레이아웃)가 함께 쓰도록 전역 :root 로 승격했다(2026-07-18).
+   - 오행 5색은 흰/웜 배경 위에서 글자가 서로 더 분명히 구분되도록 선명도를 높인 공통값이다.
+   ============================================================ */
+:root {
+    --dotori-background-cream: #f7f0e3;
+    /* 채팅 캔버스 전용 색(2026-09-18).
+
+       배경 자체가 노랗게 느껴진다는 의견에서 출발했지만, 측정해 보니 원인은
+       색상각이 아니라 축이었다. background-cream(#f7f0e3)은 흰 말풍선과
+       명도차가 L* 5.0 뿐인데 채도는 C* 7.1 이라, 두 면의 차이를 눈이 명도가
+       아니라 색으로 읽는다. 그래서 "레이어가 나뉘었다"가 아니라 "배경이
+       노랗다"로 인식된다. 배경이 콘텐츠 면(흰 말풍선, C* 0)보다 채도가 높아
+       위계도 뒤집혀 있었다.
+
+       해결: 색상각(웜톤, 브랜드)은 그대로 두고 채도만 40% 낮추고 명도를
+       내려 명도차를 벌린다. C* 7.1 → 4.3, 흰 말풍선과의 ΔL* 5.0 → 7.6.
+
+       왜 background-cream 을 직접 고치지 않고 토큰을 새로 뒀는가:
+       background-cream 은 명식 카드, 궁합 화면, 프로필 생성 등 20여 개
+       파일에서 흰 면 위의 채움색으로 쓰인다. 그쪽은 캔버스가 아니라 채움이라
+       요구 조건이 다르고, 출시 직전에 한 번에 바꾸면 검증 범위가 커진다.
+       채팅 캔버스만 먼저 적용하고, 전역 적용은 별도로 판단한다. */
+    --dotori-chat-canvas: #ece9e1;
+    --dotori-surface-white: #ffffff;
+    /* 바깥은 크림색, 실제 내용을 읽는 안쪽 면은 더 맑은 흰색으로 분리한다. */
+    --dotori-surface-warm-tint: #fffdfa;
+    --dotori-surface-honey: #fff8e9;
+    --dotori-text-primary: #382a1b;
+    --dotori-text-secondary: #6e5d49;
+    --dotori-text-muted: #9a8a74;
+    --dotori-text-on-brand: #ffffff;
+    --dotori-brand-brown: #7a4e22;
+    --dotori-brand-brown-deep: #55361a;
+    --dotori-accent-orange: #c25a14;
+    --dotori-action-green: #5f7437;
+    --dotori-action-green-deep: #485b29;
+    --dotori-dating-value-graph-accent: #afd34c;
+    --dotori-dating-value-graph-track: #ddd6cb;
+    --dotori-line-tan: #e4d7c0;
+    --dotori-line-tan-strong: #d3c2a4;
+    --dotori-element-wood: #4f8129;
+    --dotori-element-fire: #bd3024;
+    --dotori-element-earth: #9d6a00;
+    --dotori-element-metal: #666666;
+    --dotori-element-water: #2451a4;
+    /* 간지 칸 오행 틴트 (2026-09-27).
+       천간/지지 칸의 면과 테두리를 그 글자의 오행색으로 옅게 섞는다. 스프라이트 색은 그대로 두고
+       칸으로 오행을 보이게 하려는 것이다(진(토)인데 초록 용처럼 그림 색과 오행이 어긋나는 문제).
+       tint-ratio 는 면, line-ratio 는 테두리에 섞는 오행색 비율이다(운영자 목업 확인값 7% / 35%). */
+    --dotori-element-tint-ratio: 7%;
+    --dotori-element-line-ratio: 35%;
+    /* 배경 명도는 유지하고 HSL 채도만 12.5퍼센트포인트 높인다(비교 목업 증가량의 절반). */
+    --dotori-element-tint-saturation-boost: 12.5;
+    /* 합충형파해 공통 팔레트. 원국·궁합·채팅·공유에서 같은 관계는 반드시 같은 세 변수를 쓴다.
+       line은 연결선, text는 라벨 글자, surface는 라벨의 옅은 파스텔 면이다. */
+    --dotori-interaction-combination-line: #399873;
+    --dotori-interaction-combination-text: #326f59;
+    --dotori-interaction-combination-surface: #edf6f1;
+    --dotori-interaction-clash-line: #db7b87;
+    --dotori-interaction-clash-text: #a44859;
+    --dotori-interaction-clash-surface: #faf0f2;
+    --dotori-interaction-punishment-line: #9180bd;
+    --dotori-interaction-punishment-text: #67588b;
+    --dotori-interaction-punishment-surface: #f2f0f7;
+    --dotori-interaction-break-line: #609bb8;
+    --dotori-interaction-break-text: #446f85;
+    --dotori-interaction-break-surface: #eef5f7;
+    --dotori-interaction-harm-line: #d1a044;
+    --dotori-interaction-harm-text: #916c29;
+    --dotori-interaction-harm-surface: #faf5e9;
+    --dotori-interaction-resentment-line: #c67d9e;
+    --dotori-interaction-resentment-text: #8e5670;
+    --dotori-interaction-resentment-surface: #f7eff3;
+    /* 비교 그래프의 두 사람과 점수 막대. 관계 종류 팔레트와 별개라 의미가 섞이지 않는다. */
+    --dotori-chart-person-a-line: #0ea5e9;
+    --dotori-chart-person-a-surface: #e0f2fe;
+    --dotori-chart-person-b-line: #f97316;
+    --dotori-chart-person-b-surface: #fff7ed;
+    --dotori-score-positive: #34d399;
+    --dotori-score-caution: #fbbf24;
+    --dotori-score-negative: #fb7185;
+    /* Village UI와 같은 각진 프레임 기준. 원형 의미가 있는 요소만 50%/999px을 쓴다. */
+    --dotori-radius-control: 4px;
+    --dotori-radius-card: 6px;
+    /* 앱 프레임 폭의 CSS 단일 출처.
+       fixed 버튼·토스트가 각자 430px/215px을 다시 계산하면 프레임 폭을 바꾸는 순간
+       서로 다른 위치로 흩어진다. Tailwind max-w-app도 같은 430px을 쓰며, CSS에서
+       프레임 가장자리를 계산해야 하는 요소는 반드시 이 변수를 참조한다. */
+    --dotori-app-frame-inline-size: 430px;
+    /* ------------------------------------------------------------
+       본문 좌우 여백(page gutter) 단일 상수 (2026-08-24).
+
+       무엇인가:
+       앱 프레임(max-w-app, 430px) 안쪽에서 본문 블록이 좌우로 비워 두는 폭이다.
+       레이아웃 <main>, 풀블리드 상쇄(.page-full-bleed), 상단 공지 배너가 모두 이 값을 쓴다.
+
+       왜 상수로 뽑았나:
+       종전에는 같은 성격의 값이 세 곳에 흩어져 있었다.
+         - layouts/default.vue 의 <main class="px-2">      8px
+         - input.css 의 .page-full-bleed 의 -mx-2          8px
+         - ServiceAnnouncementBanner 의 padding 좌우       12px
+       앞의 두 개는 반드시 같아야 하는 짝인데 서로를 모르는 채로 두 파일에 나뉘어 있어서,
+       한쪽만 고쳐 채팅·통변 상세 화면이 어긋난 적이 실제로 있다(.page-full-bleed 주석 참고).
+       공지 배너는 아예 4px 더 안쪽이라 배너와 아래 카드의 왼쪽 끝이 세로로 안 맞았다.
+       이제 세 곳이 이 값 하나를 참조하므로 여기만 고치면 함께 움직이고, 어긋날 수가 없다.
+
+       왜 8px -> 4px 인가:
+       기준 화면은 360px(갤럭시 S 계열의 최소 폭)이다. 이 서비스는 모바일이 주다.
+       360px 화면에서 본문이 실제로 쓰는 폭은
+         360 - (이 여백 x 2) - (카드 안쪽 여백 16px x 2)
+       이므로 8px 이면 312px, 4px 이면 320px 이 된다.
+       0px 은 쓰지 않는다. 카드의 1px 테두리와 6px 둥근 모서리가 화면 끝에 그대로 닿아
+       카드가 "잘려 나간 판" 처럼 보이고, 화면 모서리가 둥근 기기에서는 카드 모서리가 그 곡선에 물린다.
+       4px 은 그 두 가지를 피하는 최소값이고, 열람 카드(PurchasedReadingDetail)가 이미
+       안쪽 여백으로 쓰고 있는 값이라 화면 전체가 같은 리듬을 갖는다.
+
+       상단 바와의 정렬:
+       상단 바(@dotori/service-header)는 좌우 12px(390px 이하) / 16px 을 쓴다.
+       카드 글자는 (이 여백 + 카드 안쪽 여백 16px) 자리에서 시작하므로
+       8px 일 때 24px, 4px 일 때 20px 이다. 줄일수록 상단 바 글자 시작점(12px)에 가까워지므로
+       이 변경은 좌우 정렬을 흐트러뜨리는 방향이 아니라 맞추는 방향이다.
+       하단 고지(.global-footer, 좌우 16px)와의 관계도 같다.
+
+       데스크톱:
+       가로 상한은 max-w-app(430px, tailwind.config.ts)이 따로 잡는다. 이 값은 그 프레임
+       안쪽 여백만 담당하므로, 여기를 줄여도 데스크톱에서 본문이 넓게 퍼지지 않는다.
+       ------------------------------------------------------------ */
+    --dotori-page-gutter: 4px;
+    /* 풀이와 일반 화면은 같은 Pretendard 글꼴을 사용한다. */
+    --dotori-font-reading: var(--dotori-font, "Pretendard", sans-serif);
+}
+
+/* iOS 자동 확대 방지(2026-07-17, 채팅 입력 바 실종 버그의 근본 원인).
+   iOS 사파리는 포커스된 입력 요소의 글자가 16px 미만이면 페이지 전체를 자동 확대한다.
+   확대되는 순간 visualViewport 계산이 전부 어긋나 채팅 입력 바가 화면 밖으로 사라지고,
+   키보드를 닫아도 확대가 남아 화면이 깨진 것처럼 보인다.
+   Nuxt 루트 ID를 포함해 scoped 컴포넌트의 작은 글자 규칙보다 확실히 우선하게 한다.
+   #teleports도 함께 잡아 다이얼로그처럼 body 끝으로 이동한 입력창에 같은 계약을 적용한다.
+   체크박스처럼 글자 크기와 무관한 컨트롤은 제외한다. */
+:is(#__nuxt, #teleports) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+:is(#__nuxt, #teleports) textarea:not([data-allow-small-font]),
+:is(#__nuxt, #teleports) select:not([data-allow-small-font]) {
+    font-size: 16px;
+}
+
+@layer utilities {
+    /* 뷰포트 최소 높이.
+       2026-07-17: 100vh 는 "툴바가 접힌 큰 뷰포트" 기준이라, min-h-screen(100vh)을 쓰면
+       툴바가 펼쳐진 평상시에 페이지가 화면보다 수십 px 길어져 문서 스크롤이 생긴다.
+       채팅처럼 화면을 꽉 채우는 페이지에서는 이 스크롤이 "스와이프하면 하단 공백" 증상을 만든다.
+
+       2026-08-02: 100dvh -> 100svh 로 바꿨다.
+       dvh 는 툴바 상태를 "따라 변하는" 값이다. 스크롤을 시작해 툴바가 접히기 시작하면
+       dvh 가 커지고, 이 min-height 도 함께 커져 문서가 스크롤 도중에 길어진다.
+       레이아웃이 스크롤 중에 움직이면 브라우저가 툴바 축소를 되돌리거나 화면이 튄다.
+       svh 는 "툴바가 펼쳐진 상태" 기준의 고정값이라 툴바가 접혀도 값이 변하지 않는다.
+       크기 관계가 svh <= dvh <= lvh(= vh) 이므로, 2026-07-17 에 겪은 하단 공백 문제는
+       svh 에서 재발하지 않는다(오히려 더 짧은 쪽이다).
+       미지원 구형 브라우저는 앞 선언(100vh)으로 폴백한다. */
+    .min-h-screen-dynamic {
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+}
+
+/* ============================================================
+   과스크롤(고무줄) 영역 색(2026-08-02).
+
+   증상: 맨 아래까지 내린 뒤 더 밀면 흰 빈 공간이 드러나 보기 나빴다.
+
+   원인: 배경색을 레이아웃 안쪽 div 에만 칠하고 html 에는 칠하지 않았다.
+   브라우저는 문서 밖(고무줄 영역)을 "캔버스" 색으로 칠하는데, 그 색은 루트 요소인
+   html 의 배경에서 온다. html 이 비어 있으면 기본값인 흰색이 나온다.
+
+   해결: html 에 앱 표면색을 칠한다. 이 색이 캔버스로 전파되어 위아래 고무줄
+   영역이 앱과 같은 색이 된다. 안쪽 div 들의 배경은 그대로 두므로 화면 자체는
+   아무것도 달라지지 않는다.
+
+   왜 프레임 바깥색(#efe9df)이 아니라 표면색인가: 모바일에서는 앱 프레임이 화면
+   폭을 다 차지해서 고무줄 영역에 맞닿는 것이 표면색이다. 데스크탑은 고무줄이
+   거의 없고, 있어도 바깥 배경 div 가 뷰포트를 덮고 있어 차이가 드러나지 않는다.
+   ============================================================ */
+html {
+    background-color: var(--dotori-surface-warm-tint);
+}
+input,
+textarea,
+select,
+[contenteditable="true"],
+.selectable {
+    -webkit-user-select: text;
+    user-select: text;
+}
