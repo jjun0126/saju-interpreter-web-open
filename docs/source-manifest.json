@@ -1,0 +1,29 @@
+{
+  "kind": "Selected original source files, copied without changes",
+  "files": [
+    {
+      "path": "app/components/ui/BaseAccordion.vue",
+      "sha256": "73e9301de3f77327d822721e36b276fd939aaf7ff32698d6b0ab4dc2578a2ea4"
+    },
+    {
+      "path": "app/components/ui/ConfirmDialog.vue",
+      "sha256": "febdd16b653cf5a052a8bc6d4024d7ed9ee799cdaa3c3970a6feee25ef63328f"
+    },
+    {
+      "path": "app/composables/useConfirm.ts",
+      "sha256": "4b800471296d57bddc8ba93fb6b0762f483f9831d479ba692062a201fff594ae"
+    },
+    {
+      "path": "app/utils/requestBoundary.ts",
+      "sha256": "4ef372df0da9a0c4db2f710eed763b1015ce6b2dd26729a3ebf4f54138ca73f1"
+    },
+    {
+      "path": "app/utils/trailingTask.ts",
+      "sha256": "f05edff529a3a442713eedd018dc290113c59663c7295182e36a7141464649c5"
+    },
+    {
+      "path": "app/utils/image/saveImageFile.ts",
+      "sha256": "1e46dea7c2284d8f24314f07a5a38bc0b71c7f39e8fbf13301bac408ea072d38"
+    }
+  ]
+}
